@@ -11,8 +11,9 @@ export default async function handler(req, res) {
     // 1. Dapatkan data pembayaran dari Lynk.id
     const { email, status } = req.body;
 
+    // Jika ini adalah test ping dari Lynk.id (biasanya tidak mengirim email)
     if (!email) {
-      return res.status(400).json({ success: false, message: 'Missing email' });
+      return res.status(200).json({ success: true, message: 'Webhook connection active' });
     }
 
     if (status && status !== 'PAID' && status !== 'SUCCESS') {
