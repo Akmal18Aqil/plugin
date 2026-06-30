@@ -9,7 +9,17 @@ export default async function handler(req, res) {
 
   try {
     // 1. Dapatkan data pembayaran dari Lynk.id
-    const { email, status } = req.body;
+    let email = req.body.email;
+    let status = req.body.status;
+
+    if (req.body.data) {
+      if (req.body.data.message_data && req.body.data.message_data.customer) {
+        email = req.body.data.message_data.customer.email;
+      }
+      if (req.body.data.message_action) {
+        status = req.body.data.message_action;
+      }
+    }
 
     // Jika ini adalah test ping dari Lynk.id (biasanya tidak mengirim email)
     if (!email) {
