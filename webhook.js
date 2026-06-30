@@ -1,8 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
-import { Resend } from 'resend';
 
 const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
-const resend = new Resend(process.env.RESEND_API_KEY);
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -33,19 +31,7 @@ export default async function handler(req, res) {
 
     if (error) throw error;
 
-    // 4. Kirim Lisensi ke Email Pembeli via Resend API
-    const senderEmail = process.env.SENDER_EMAIL || 'onboarding@resend.dev';
-    
-    await resend.emails.send({
-      from: `Starter Addons <${senderEmail}>`,
-      to: email,
-      subject: 'Starter Elementor Addons - Kode Lisensi Anda',
-      html: `<p>Halo, terima kasih telah membeli Starter Elementor Addons!</p>
-             <p>Berikut adalah kode lisensi Anda: <strong>${licenseKey}</strong></p>
-             <p>Gunakan kode ini di halaman pengaturan WordPress Anda untuk mengaktifkan seluruh widget.</p>`
-    });
-
-    return res.status(200).json({ success: true, message: 'License generated and sent', licenseKey });
+    return res.status(200).json({ success: true, message: 'License generated successfully', licenseKey });
   } catch (err) {
     return res.status(500).json({ success: false, error: err.message });
   }
